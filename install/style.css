@@ -1,0 +1,59 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:#f5f7fa;color:#303133;line-height:1.6}
+#app{min-height:100vh}
+.install-container{max-width:1000px;margin:0 auto;padding:20px}
+.install-header{text-align:center;background:#fff;padding:40px 30px;border-radius:8px;margin-bottom:30px;box-shadow:0 2px 12px 0 rgba(0,0,0,.1)}
+.install-header h1{font-size:2.5em;color:#303133;margin-bottom:10px;font-weight:600}
+.install-header p{font-size:1.1em;color:#909399}
+.step-card{margin-bottom:20px;box-shadow:0 2px 12px 0 rgba(0,0,0,.1)}
+.step-title{font-size:1.2em;font-weight:600;color:#303133}
+.step-title i{margin-right:8px;color:#409eff}
+.check-section{margin-bottom:30px}
+.check-section h3{color:#303133;margin-bottom:20px;font-size:1.1em;font-weight:600}
+.check-item{text-align:center;padding:15px;background:#fafafa;border-radius:6px;margin-bottom:10px}
+.check-label{font-weight:600;color:#606266;margin-bottom:8px}
+.extension-item{text-align:center;padding:15px 10px;background:#fafafa;border-radius:6px;margin-bottom:10px;transition:all .3s}
+.extension-item:hover{background:#f0f9ff;transform:translateY(-2px)}
+.extension-name{font-weight:600;color:#606266;margin-bottom:8px;font-size:.9em}
+.step-actions{text-align:center;padding-top:20px;border-top:1px solid #ebeef5}
+.step-actions .el-button{margin:0 10px}
+.install-progress{margin:30px 0}
+.install-details{margin-top:20px;padding:20px;background:#f8f9fa;border-radius:6px}
+.install-details p{margin-bottom:10px;color:#606266}
+.install-details p:last-child{margin-bottom:0}
+.success-content{text-align:center}
+.admin-info{background:#f0f9ff;padding:20px;border-radius:6px;margin:20px 0;border-left:4px solid #409eff}
+.admin-info h4{color:#303133;margin-bottom:15px;font-size:1.1em}
+.admin-info p{margin-bottom:8px;color:#606266}
+.admin-info p:last-child{margin-bottom:0}
+.install-footer{text-align:center;padding:20px;color:#909399;font-size:.9em}
+.el-steps{margin-bottom:40px}
+.el-card{border:none}
+.el-card__header{background:#fafafa;border-bottom:1px solid #ebeef5}
+.el-form-item__label{font-weight:600;color:#606266}
+.el-input-number__input,.el-input__inner{border-radius:4px}
+.el-button{border-radius:4px;font-weight:500}
+.el-button--primary{background-color:#409eff;border-color:#409eff}
+.el-button--success{background-color:#67c23a;border-color:#67c23a}
+.el-button--info{background-color:#909399;border-color:#909399}
+.el-tag{border-radius:4px;font-weight:500}
+.el-progress{margin-bottom:20px}
+.el-result{padding:0}
+@media (max-width:768px){.install-container{padding:10px}
+.install-header h1{font-size:2em}
+.install-header{padding:30px 20px}
+.step-actions .el-button{margin:5px;width:100%;max-width:200px}
+.check-item,.extension-item{padding:10px}
+}
+.step-card{animation:fadeInUp .6s ease-out}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+.el-button.is-loading{position:relative}
+.el-button:disabled{opacity:.6;cursor:not-allowed}
+.el-tag--success{background-color:#f0f9ff;border-color:#67c23a;color:#67c23a}
+.el-tag--danger{background-color:#fef0f0;border-color:#f56c6c;color:#f56c6c}
+.el-progress-bar__outer{background-color:#ebeef5;border-radius:10px}
+.el-progress-bar__inner{border-radius:10px;background:linear-gradient(90deg,#409eff 0,#67c23a 100%)}
+.el-form-item.is-error .el-input__inner{border-color:#f56c6c}
+.el-form-item__error{color:#f56c6c;font-size:12px}

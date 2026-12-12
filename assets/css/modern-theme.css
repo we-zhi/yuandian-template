@@ -1,0 +1,746 @@
+:root {
+    --mg-font-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mg-accent: #655cf6;
+    --mg-accent-strong: #5148df;
+    --mg-cyan: #22c7d8;
+    --mg-ink: #172033;
+    --mg-muted: #68758c;
+    --mg-faint: #8b98ae;
+    --mg-bg: #edf2fa;
+    --mg-surface: rgba(255, 255, 255, 0.7);
+    --mg-surface-strong: rgba(255, 255, 255, 0.9);
+    --mg-surface-muted: rgba(248, 250, 255, 0.62);
+    --mg-border: rgba(255, 255, 255, 0.78);
+    --mg-line: rgba(123, 141, 172, 0.16);
+    --mg-shadow: 0 18px 45px rgba(58, 72, 105, 0.13), 0 2px 8px rgba(58, 72, 105, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.84);
+    --mg-shadow-small: 0 10px 24px rgba(58, 72, 105, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    --mg-inset: inset 3px 3px 7px rgba(111, 127, 158, 0.13), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+    --mg-radius-xl: 26px;
+    --mg-radius-lg: 20px;
+    --mg-radius-md: 14px;
+    --mg-radius-sm: 10px;
+}
+
+body.mg-admin {
+    min-height: 100vh;
+    color: var(--mg-ink);
+    font-family: var(--mg-font-sans);
+    background:
+        radial-gradient(1100px 780px at 8% 6%, rgba(101, 92, 246, 0.17), transparent 62%),
+        radial-gradient(920px 720px at 92% 2%, rgba(34, 199, 216, 0.14), transparent 60%),
+        radial-gradient(850px 760px at 58% 104%, rgba(255, 186, 116, 0.12), transparent 62%),
+        linear-gradient(145deg, #edf2fb 0%, #f8fafc 46%, #edf3fb 100%);
+    background-attachment: fixed;
+}
+
+body.mg-admin,
+body.mg-admin * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(101, 92, 246, 0.28) transparent;
+}
+
+body.mg-admin::-webkit-scrollbar,
+body.mg-admin *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+body.mg-admin::-webkit-scrollbar-thumb,
+body.mg-admin *::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(101, 92, 246, 0.28);
+}
+
+body.mg-admin .app-content-body,
+body.mg-admin .content-wrapper,
+body.mg-admin .page-wrapper {
+    background: transparent !important;
+}
+
+body.mg-admin .card,
+body.mg-admin .panel,
+body.mg-admin .layui-card,
+body.mg-admin .el-card,
+body.mg-admin .help-card,
+body.mg-admin .table-card,
+body.mg-admin .filters-card,
+body.mg-admin .filter-card,
+body.mg-admin .filter-panel,
+body.mg-admin .stat-card,
+body.mg-admin .order-card,
+body.mg-admin .tabs-card,
+body.mg-admin .product-info-card,
+body.mg-admin .plugin-card,
+body.mg-admin .level-table-card,
+body.mg-admin .category-table-card,
+body.mg-admin .source-table-card,
+body.mg-admin .dk-card {
+    border: 1px solid var(--mg-border) !important;
+    border-radius: var(--mg-radius-lg) !important;
+    background: var(--mg-surface) !important;
+    box-shadow: var(--mg-shadow-small) !important;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    body.mg-admin .card,
+    body.mg-admin .panel,
+    body.mg-admin .layui-card,
+    body.mg-admin .el-card,
+    body.mg-admin .help-card,
+    body.mg-admin .table-card,
+    body.mg-admin .filters-card,
+    body.mg-admin .filter-card,
+    body.mg-admin .filter-panel,
+    body.mg-admin .stat-card,
+    body.mg-admin .order-card,
+    body.mg-admin .tabs-card,
+    body.mg-admin .product-info-card,
+    body.mg-admin .plugin-card,
+    body.mg-admin .level-table-card,
+    body.mg-admin .category-table-card,
+    body.mg-admin .source-table-card,
+    body.mg-admin .dk-card {
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+        backdrop-filter: blur(16px) saturate(140%);
+    }
+}
+
+body.mg-admin .card-header,
+body.mg-admin .panel-heading,
+body.mg-admin .layui-card-header {
+    border-color: var(--mg-line) !important;
+    background: transparent !important;
+}
+
+body.mg-admin .btn,
+body.mg-admin .layui-btn {
+    border-radius: var(--mg-radius-sm) !important;
+    font-family: var(--mg-font-sans);
+    font-weight: 700;
+}
+
+body.mg-admin .btn-default,
+body.mg-admin .layui-btn-primary {
+    border-color: rgba(123, 141, 172, 0.2) !important;
+    background: rgba(255, 255, 255, 0.68) !important;
+    color: var(--mg-ink) !important;
+    box-shadow: var(--mg-shadow-small);
+}
+
+body.mg-admin .btn-primary,
+body.mg-admin .layui-btn-normal {
+    border-color: transparent !important;
+    background: linear-gradient(135deg, var(--mg-accent) 0%, #8177ff 100%) !important;
+    box-shadow: 0 10px 20px rgba(101, 92, 246, 0.22);
+}
+
+body.mg-admin .form-control,
+body.mg-admin .layui-input,
+body.mg-admin .layui-select,
+body.mg-admin .layui-textarea,
+body.mg-admin .el-input__inner,
+body.mg-admin .el-textarea__inner {
+    border: 1px solid rgba(132, 149, 178, 0.2) !important;
+    border-radius: var(--mg-radius-sm) !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    color: var(--mg-ink);
+    box-shadow: var(--mg-inset);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+body.mg-admin .form-control:focus,
+body.mg-admin .layui-input:focus,
+body.mg-admin .layui-textarea:focus,
+body.mg-admin .el-input__inner:focus,
+body.mg-admin .el-textarea__inner:focus {
+    border-color: rgba(101, 92, 246, 0.5) !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    box-shadow: 0 0 0 4px rgba(101, 92, 246, 0.1), var(--mg-inset);
+}
+
+body.mg-admin .table {
+    color: var(--mg-ink);
+}
+
+body.mg-admin .table > thead > tr > th,
+body.mg-admin .layui-table thead tr th {
+    border-color: var(--mg-line) !important;
+    background: rgba(255, 255, 255, 0.48) !important;
+    color: #536178 !important;
+    font-weight: 800;
+}
+
+body.mg-admin .table > tbody > tr > td,
+body.mg-admin .layui-table td {
+    border-color: var(--mg-line) !important;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+body.mg-admin .table > tbody > tr:hover > td,
+body.mg-admin .layui-table tbody tr:hover td {
+    background: rgba(101, 92, 246, 0.045) !important;
+}
+
+body.mg-admin .modal-content,
+body.mg-admin .layui-layer {
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    border-radius: var(--mg-radius-lg) !important;
+    background: var(--mg-surface-strong) !important;
+    box-shadow: 0 24px 70px rgba(43, 56, 88, 0.2) !important;
+}
+
+body.mg-admin h1,
+body.mg-admin h2,
+body.mg-admin h3,
+body.mg-admin h4 {
+    color: var(--mg-ink);
+    font-family: var(--mg-font-sans);
+}
+
+body.mg-admin a {
+    color: var(--mg-accent);
+}
+
+body.mg-admin .text-muted,
+body.mg-admin .layui-text {
+    color: var(--mg-muted) !important;
+}
+
+body.mg-admin .el-button {
+    border-radius: var(--mg-radius-sm);
+    font-weight: 700;
+}
+
+body.mg-admin .el-button--primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--mg-accent) 0%, #8177ff 100%);
+    box-shadow: 0 8px 18px rgba(101, 92, 246, 0.2);
+}
+
+html.iwk-theme-dark,
+html[data-theme="dark"] {
+    background: #0d1421;
+}
+
+html.iwk-theme-dark body.mg-admin,
+html[data-theme="dark"] body.mg-admin {
+    color: #e7edfa;
+    background:
+        radial-gradient(980px 700px at 4% 0%, rgba(101, 92, 246, 0.24), transparent 64%),
+        radial-gradient(820px 640px at 98% 5%, rgba(34, 199, 216, 0.14), transparent 62%),
+        radial-gradient(760px 650px at 60% 108%, rgba(244, 145, 80, 0.1), transparent 66%),
+        linear-gradient(145deg, #0d1421 0%, #121b2c 50%, #0c1523 100%) !important;
+    background-attachment: fixed;
+}
+
+html.iwk-theme-dark body.mg-admin .app-content-body,
+html.iwk-theme-dark body.mg-admin .content-wrapper,
+html.iwk-theme-dark body.mg-admin .page-wrapper,
+html[data-theme="dark"] body.mg-admin .app-content-body,
+html[data-theme="dark"] body.mg-admin .content-wrapper,
+html[data-theme="dark"] body.mg-admin .page-wrapper {
+    background: transparent !important;
+    color: #e7edfa;
+}
+
+html.iwk-theme-dark body.mg-admin .card,
+html.iwk-theme-dark body.mg-admin .panel,
+html.iwk-theme-dark body.mg-admin .layui-card,
+html.iwk-theme-dark body.mg-admin .el-card,
+html.iwk-theme-dark body.mg-admin .help-card,
+html.iwk-theme-dark body.mg-admin .table-card,
+html.iwk-theme-dark body.mg-admin .filters-card,
+html.iwk-theme-dark body.mg-admin .filter-card,
+html.iwk-theme-dark body.mg-admin .filter-panel,
+html.iwk-theme-dark body.mg-admin .stat-card,
+html.iwk-theme-dark body.mg-admin .order-card,
+html.iwk-theme-dark body.mg-admin .tabs-card,
+html.iwk-theme-dark body.mg-admin .product-info-card,
+html.iwk-theme-dark body.mg-admin .plugin-card,
+html.iwk-theme-dark body.mg-admin .level-table-card,
+html.iwk-theme-dark body.mg-admin .category-table-card,
+html.iwk-theme-dark body.mg-admin .source-table-card,
+html.iwk-theme-dark body.mg-admin .dk-card,
+html[data-theme="dark"] body.mg-admin .card,
+html[data-theme="dark"] body.mg-admin .panel,
+html[data-theme="dark"] body.mg-admin .layui-card,
+html[data-theme="dark"] body.mg-admin .el-card,
+html[data-theme="dark"] body.mg-admin .help-card,
+html[data-theme="dark"] body.mg-admin .table-card,
+html[data-theme="dark"] body.mg-admin .filters-card,
+html[data-theme="dark"] body.mg-admin .filter-card,
+html[data-theme="dark"] body.mg-admin .filter-panel,
+html[data-theme="dark"] body.mg-admin .stat-card,
+html[data-theme="dark"] body.mg-admin .order-card,
+html[data-theme="dark"] body.mg-admin .tabs-card,
+html[data-theme="dark"] body.mg-admin .product-info-card,
+html[data-theme="dark"] body.mg-admin .plugin-card,
+html[data-theme="dark"] body.mg-admin .level-table-card,
+html[data-theme="dark"] body.mg-admin .category-table-card,
+html[data-theme="dark"] body.mg-admin .source-table-card,
+html[data-theme="dark"] body.mg-admin .dk-card {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    background: rgba(20, 29, 47, 0.72) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    color: #e7edfa;
+}
+
+html.iwk-theme-dark body.mg-admin .card-header,
+html.iwk-theme-dark body.mg-admin .panel-heading,
+html.iwk-theme-dark body.mg-admin .layui-card-header,
+html[data-theme="dark"] body.mg-admin .card-header,
+html[data-theme="dark"] body.mg-admin .panel-heading,
+html[data-theme="dark"] body.mg-admin .layui-card-header {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    background: transparent !important;
+    color: #e7edfa !important;
+}
+
+html.iwk-theme-dark body.mg-admin h1,
+html.iwk-theme-dark body.mg-admin h2,
+html.iwk-theme-dark body.mg-admin h3,
+html.iwk-theme-dark body.mg-admin h4,
+html.iwk-theme-dark body.mg-admin .card-title,
+html[data-theme="dark"] body.mg-admin h1,
+html[data-theme="dark"] body.mg-admin h2,
+html[data-theme="dark"] body.mg-admin h3,
+html[data-theme="dark"] body.mg-admin h4,
+html[data-theme="dark"] body.mg-admin .card-title {
+    color: #f2f6ff !important;
+}
+
+html.iwk-theme-dark body.mg-admin .form-control,
+html.iwk-theme-dark body.mg-admin .layui-input,
+html.iwk-theme-dark body.mg-admin .layui-select,
+html.iwk-theme-dark body.mg-admin .layui-textarea,
+html.iwk-theme-dark body.mg-admin .el-input__inner,
+html.iwk-theme-dark body.mg-admin .el-textarea__inner,
+html[data-theme="dark"] body.mg-admin .form-control,
+html[data-theme="dark"] body.mg-admin .layui-input,
+html[data-theme="dark"] body.mg-admin .layui-select,
+html[data-theme="dark"] body.mg-admin .layui-textarea,
+html[data-theme="dark"] body.mg-admin .el-input__inner,
+html[data-theme="dark"] body.mg-admin .el-textarea__inner {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.22), inset -2px -2px 7px rgba(255, 255, 255, 0.03);
+    color: #edf2ff !important;
+}
+
+html.iwk-theme-dark body.mg-admin .form-control:focus,
+html.iwk-theme-dark body.mg-admin .layui-input:focus,
+html.iwk-theme-dark body.mg-admin .layui-textarea:focus,
+html.iwk-theme-dark body.mg-admin .el-input__inner:focus,
+html.iwk-theme-dark body.mg-admin .el-textarea__inner:focus,
+html[data-theme="dark"] body.mg-admin .form-control:focus,
+html[data-theme="dark"] body.mg-admin .layui-input:focus,
+html[data-theme="dark"] body.mg-admin .layui-textarea:focus,
+html[data-theme="dark"] body.mg-admin .el-input__inner:focus,
+html[data-theme="dark"] body.mg-admin .el-textarea__inner:focus {
+    border-color: rgba(129, 119, 255, 0.52) !important;
+    background: rgba(255, 255, 255, 0.075) !important;
+    box-shadow: 0 0 0 4px rgba(101, 92, 246, 0.12);
+}
+
+html.iwk-theme-dark body.mg-admin .btn-default,
+html.iwk-theme-dark body.mg-admin .layui-btn-primary,
+html[data-theme="dark"] body.mg-admin .btn-default,
+html[data-theme="dark"] body.mg-admin .layui-btn-primary {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    box-shadow: 5px 5px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    color: #e7edfa !important;
+}
+
+html.iwk-theme-dark body.mg-admin .table > thead > tr > th,
+html.iwk-theme-dark body.mg-admin .layui-table thead tr th,
+html[data-theme="dark"] body.mg-admin .table > thead > tr > th,
+html[data-theme="dark"] body.mg-admin .layui-table thead tr th {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    color: #dce5f5 !important;
+}
+
+html.iwk-theme-dark body.mg-admin .table > tbody > tr > td,
+html.iwk-theme-dark body.mg-admin .layui-table td,
+html[data-theme="dark"] body.mg-admin .table > tbody > tr > td,
+html[data-theme="dark"] body.mg-admin .layui-table td {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.02);
+    color: #dfe7f5;
+}
+
+html.iwk-theme-dark body.mg-admin .text-muted,
+html.iwk-theme-dark body.mg-admin .layui-text,
+html[data-theme="dark"] body.mg-admin .text-muted,
+html[data-theme="dark"] body.mg-admin .layui-text {
+    color: #a9b7cd !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body.mg-admin .card,
+    body.mg-admin .panel,
+    body.mg-admin .layui-card,
+    body.mg-admin .el-card,
+    body.mg-admin .help-card,
+    body.mg-admin .table-card,
+    body.mg-admin .stat-card {
+        transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    body.mg-admin .help-card:hover,
+    body.mg-admin .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 38px rgba(58, 72, 105, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+}
+
+/* Apple-inspired neutral system */
+:root {
+    --mg-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mg-accent: #0071e3;
+    --mg-accent-strong: #0058b9;
+    --mg-link: #0066cc;
+    --mg-cyan: #30b0c7;
+    --mg-ink: #1d1d1f;
+    --mg-muted: #6e6e73;
+    --mg-faint: #86868b;
+    --mg-bg: #f5f5f7;
+    --mg-surface: #ffffff;
+    --mg-surface-strong: #ffffff;
+    --mg-surface-muted: #fbfbfd;
+    --mg-border: rgba(0, 0, 0, 0.08);
+    --mg-line: rgba(0, 0, 0, 0.1);
+    --mg-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+    --mg-shadow-small: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.04);
+    --mg-inset: none;
+    --mg-radius-xl: 16px;
+    --mg-radius-lg: 12px;
+    --mg-radius-md: 10px;
+    --mg-radius-sm: 8px;
+}
+
+body.mg-admin {
+    background: var(--mg-bg) !important;
+    background-attachment: scroll !important;
+    color: var(--mg-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.mg-admin,
+body.mg-admin * {
+    scrollbar-color: rgba(60, 60, 67, 0.28) transparent;
+}
+
+body.mg-admin::-webkit-scrollbar-thumb,
+body.mg-admin *::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(60, 60, 67, 0.24);
+}
+
+body.mg-admin .card,
+body.mg-admin .panel,
+body.mg-admin .layui-card,
+body.mg-admin .el-card,
+body.mg-admin .help-card,
+body.mg-admin .table-card,
+body.mg-admin .filters-card,
+body.mg-admin .filter-card,
+body.mg-admin .filter-panel,
+body.mg-admin .stat-card,
+body.mg-admin .order-card,
+body.mg-admin .tabs-card,
+body.mg-admin .product-info-card,
+body.mg-admin .plugin-card,
+body.mg-admin .level-table-card,
+body.mg-admin .category-table-card,
+body.mg-admin .source-table-card,
+body.mg-admin .dk-card,
+body.mg-admin .info-card,
+body.mg-admin .welcome-header {
+    border: 1px solid var(--mg-border) !important;
+    border-radius: var(--mg-radius-lg) !important;
+    background: var(--mg-surface) !important;
+    box-shadow: var(--mg-shadow-small) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+body.mg-admin .card-header,
+body.mg-admin .panel-heading,
+body.mg-admin .layui-card-header {
+    border-color: var(--mg-line) !important;
+    background: transparent !important;
+    color: var(--mg-ink) !important;
+}
+
+body.mg-admin .btn,
+body.mg-admin .layui-btn,
+body.mg-admin .el-button {
+    border-radius: var(--mg-radius-sm) !important;
+    font-family: var(--mg-font-sans);
+    font-weight: 500 !important;
+    letter-spacing: 0;
+    box-shadow: none !important;
+}
+
+body.mg-admin .btn-primary,
+body.mg-admin .layui-btn-normal,
+body.mg-admin .el-button--primary {
+    border-color: var(--mg-accent) !important;
+    background: var(--mg-accent) !important;
+    color: #ffffff !important;
+}
+
+body.mg-admin .btn-primary:hover,
+body.mg-admin .layui-btn-normal:hover,
+body.mg-admin .el-button--primary:hover {
+    border-color: #0077ed !important;
+    background: #0077ed !important;
+}
+
+body.mg-admin .btn-default,
+body.mg-admin .layui-btn-primary {
+    border: 1px solid var(--mg-border) !important;
+    background: var(--mg-surface) !important;
+    color: var(--mg-ink) !important;
+}
+
+body.mg-admin .form-control,
+body.mg-admin .layui-input,
+body.mg-admin .layui-select,
+body.mg-admin .layui-textarea,
+body.mg-admin .el-input__inner,
+body.mg-admin .el-textarea__inner {
+    border: 1px solid #d2d2d7 !important;
+    border-radius: var(--mg-radius-sm) !important;
+    background: #ffffff !important;
+    color: var(--mg-ink) !important;
+    box-shadow: none !important;
+}
+
+body.mg-admin .form-control:focus,
+body.mg-admin .layui-input:focus,
+body.mg-admin .layui-textarea:focus,
+body.mg-admin .el-input__inner:focus,
+body.mg-admin .el-textarea__inner:focus {
+    border-color: var(--mg-accent) !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14) !important;
+}
+
+body.mg-admin .table,
+body.mg-admin .layui-table,
+body.mg-admin .el-table {
+    color: var(--mg-ink);
+    background: var(--mg-surface);
+}
+
+body.mg-admin .table > thead > tr > th,
+body.mg-admin .layui-table thead tr th,
+body.mg-admin .el-table th {
+    border-color: var(--mg-line) !important;
+    background: var(--mg-surface-muted) !important;
+    color: var(--mg-muted) !important;
+    font-weight: 500 !important;
+}
+
+body.mg-admin .table > tbody > tr > td,
+body.mg-admin .layui-table td,
+body.mg-admin .el-table td {
+    border-color: var(--mg-line) !important;
+    background: var(--mg-surface) !important;
+    color: var(--mg-ink);
+}
+
+body.mg-admin .table > tbody > tr:hover > td,
+body.mg-admin .layui-table tbody tr:hover td,
+body.mg-admin .el-table tbody tr:hover > td {
+    background: var(--mg-bg) !important;
+}
+
+body.mg-admin .modal-content,
+body.mg-admin .layui-layer {
+    border: 1px solid var(--mg-border) !important;
+    border-radius: var(--mg-radius-lg) !important;
+    background: var(--mg-surface) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14) !important;
+}
+
+body.mg-admin h1,
+body.mg-admin h2,
+body.mg-admin h3,
+body.mg-admin h4 {
+    color: var(--mg-ink);
+    font-family: var(--mg-font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+body.mg-admin a {
+    color: #0066cc;
+}
+
+body.mg-admin .text-muted,
+body.mg-admin .layui-text {
+    color: var(--mg-muted) !important;
+}
+
+body.mg-admin .welcome-header {
+    color: var(--mg-ink) !important;
+}
+
+body.mg-admin .welcome-text h2 {
+    color: var(--mg-ink) !important;
+}
+
+body.mg-admin .welcome-text p {
+    color: var(--mg-muted) !important;
+}
+
+body.mg-admin .notice-button {
+    border: 1px solid var(--mg-border) !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--mg-muted) !important;
+}
+
+body.mg-admin .notice-button:hover {
+    background: var(--mg-bg) !important;
+    color: var(--mg-ink) !important;
+}
+
+body.mg-admin .stat-icon {
+    border: 1px solid var(--mg-border) !important;
+    border-radius: 8px !important;
+    background: var(--mg-bg) !important;
+    box-shadow: none !important;
+    color: var(--mg-accent) !important;
+}
+
+body.mg-admin .help-card:hover,
+body.mg-admin .stat-card:hover {
+    transform: none !important;
+    box-shadow: var(--mg-shadow-small) !important;
+}
+
+body.mg-admin .btn:focus-visible,
+body.mg-admin .el-button:focus-visible,
+body.mg-admin .layui-btn:focus-visible,
+body.mg-admin a:focus-visible,
+body.mg-admin input:focus-visible,
+body.mg-admin select:focus-visible,
+body.mg-admin textarea:focus-visible {
+    outline: 3px solid rgba(0, 113, 227, 0.32);
+    outline-offset: 2px;
+}
+
+html.iwk-theme-dark,
+html[data-theme="dark"] {
+    --mg-ink: #f5f5f7;
+    --mg-muted: #a1a1a6;
+    --mg-faint: #8e8e93;
+    --mg-bg: #161617;
+    --mg-surface: #1c1c1e;
+    --mg-surface-strong: #2c2c2e;
+    --mg-surface-muted: #242426;
+    --mg-link: #64a8ff;
+    --mg-border: rgba(255, 255, 255, 0.12);
+    --mg-line: rgba(255, 255, 255, 0.14);
+    --mg-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.3);
+    --mg-shadow-small: 0 1px 2px rgba(0, 0, 0, 0.36), 0 4px 14px rgba(0, 0, 0, 0.24);
+    --mg-inset: none;
+    background: #000000;
+}
+
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin {
+    background: var(--mg-bg) !important;
+    color: var(--mg-ink);
+}
+
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin a {
+    color: var(--mg-link);
+}
+
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .panel,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .layui-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .el-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .help-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .table-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .filters-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .filter-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .filter-panel,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .stat-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .order-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .tabs-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .product-info-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .plugin-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .level-table-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .category-table-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .source-table-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .dk-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .info-card,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .welcome-header {
+    border-color: var(--mg-border) !important;
+    background: var(--mg-surface) !important;
+    box-shadow: var(--mg-shadow-small) !important;
+    color: var(--mg-ink) !important;
+}
+
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .stat-icon {
+    border-color: var(--mg-border) !important;
+    background: var(--mg-surface-strong) !important;
+    color: #64a8ff !important;
+}
+
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .form-control,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .layui-input,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .layui-select,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .layui-textarea,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .el-input__inner,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .el-textarea__inner {
+    border-color: #3a3a3c !important;
+    background: #1c1c1e !important;
+    color: var(--mg-ink) !important;
+    box-shadow: none !important;
+}
+
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .form-control:focus,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .layui-input:focus,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .layui-textarea:focus,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .el-input__inner:focus,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .el-textarea__inner:focus {
+    border-color: #0a84ff !important;
+    background: #1c1c1e !important;
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.2) !important;
+}
+
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .table > thead > tr > th,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .layui-table thead tr th,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .el-table th {
+    border-color: var(--mg-line) !important;
+    background: var(--mg-surface-muted) !important;
+    color: var(--mg-muted) !important;
+}
+
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .table > tbody > tr > td,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .layui-table td,
+html:is(.iwk-theme-dark, [data-theme="dark"]) body.mg-admin .el-table td {
+    border-color: var(--mg-line) !important;
+    background: var(--mg-surface) !important;
+    color: var(--mg-ink) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.mg-admin *,
+    body.mg-admin *::before,
+    body.mg-admin *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

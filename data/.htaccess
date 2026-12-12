@@ -1,0 +1,8 @@
+# 安全修复 2026-11-25：data 目录含支付回调日志，禁止 web 访问
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

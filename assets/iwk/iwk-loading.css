@@ -1,0 +1,40 @@
+/*
+ * IWK 全站 Loading（加载图标）样式
+ *
+ * 【样式规范 / 扩展方式】
+ * 1) 全屏遮罩层必须使用：
+ *    - #iwkLoadingOverlay.iwk-loading-overlay
+ *    - .is-active 控制显示/隐藏
+ *
+ * 2) 图标容器必须使用：
+ *    - #iwkLoader.iwk-loader
+ *
+ * 3) 每个加载样式建议使用独立 class：
+ *    - 例如：.iwk-loader--spinner、.iwk-loader--dots
+ *
+ * 4) 新增样式时：
+ *    - 在 assets/js/iwk-loading.js 的 applyStyle() 增加分支
+ *    - 在本文件增加对应 CSS（如 .iwk-loader--bar 等）
+ *
+ * 提示：暗色模式适配通过 [data-theme='dark'] 覆盖。
+ */
+
+.iwk-loading-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;z-index:100000;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.iwk-loading-overlay.is-active{opacity:1;visibility:visible}
+.iwk-loading-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0;background:transparent;border:none;box-shadow:none}
+
+.iwk-loader{width:200px;height:200px;display:flex;align-items:center;justify-content:center}
+
+.iwk-loader--spinner{width:46px;height:46px;border-radius:50%;border:4px solid rgba(15,23,42,.10);border-top-color:#ff4c5a;animation:iwkSpin 1s linear infinite}
+@keyframes iwkSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+/* From Uiverse.io by Itskrish01 */
+.iwk-loader--pattern .loader{position:relative;width:200px;height:200px}
+.iwk-loader--pattern .loader .pattern-1{position:absolute;background-color:#ff4c5a;width:200px;height:200px;clip-path:polygon(0 10%,70% 90%,40% 90%,0 45%)}
+.iwk-loader--pattern .loader .pattern-2{position:absolute;background-color:#ff4c5a;width:220px;height:190px;clip-path:polygon(100% 10%,100% 45%,83% 65%,55% 65%)}
+.iwk-loader--pattern .loader .pattern-1 .pattern-1-shade{position:absolute;transform:translateX(-20px);opacity:.7;z-index:10;background-color:#fff;width:20px;height:200px;animation:shiny 1s infinite}
+@keyframes shiny{0%{transform:translateX(-20px)}100%{transform:translateX(140px)}}
+
+[data-theme='dark'] .iwk-loading-overlay{background:#0f1a2c}
+[data-theme='dark'] .iwk-loader--spinner{border-color:rgba(255,255,255,.16);border-top-color:#ff6a75}
+[data-theme='dark'] .iwk-loader--pattern .loader .pattern-1 .pattern-1-shade{background-color:#fff}
