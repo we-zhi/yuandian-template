@@ -1,4 +1,8 @@
 <div align="center">
+  <img src="docs/assets/logo.png" width="76" alt="源点模板 Logo">
+</div>
+
+<div align="center">
   <img src="docs/assets/banner.svg" alt="源点模板" width="100%">
 </div>
 
